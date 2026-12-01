@@ -215,6 +215,25 @@ function doPost(e) {
         return typeof value === 'string' && value.charAt(0) === '=' ? "'" + value : value;
       }));
       SpreadsheetApp.flush();
+      if (typeof queueCrmLead_ === 'function') {
+        try {
+          queueCrmLead_(sheet, sheet.getLastRow(), 'reviewsboost', {
+            requestRef: requestId,
+            name: fullName,
+            businessName: businessName,
+            email: email,
+            phone: phone === 'N/A' ? '' : phone,
+            pricingPlan: field('selected_plan'),
+            businessProfile: field('business_url'),
+            reviewCount: field('review_count', 'reviews_to_remove', 'review_quantity'),
+            reviewLinks: field('review_links'),
+            context: notificationBodyWithoutAcknowledgement(field('reason')),
+            source: field('traffic_source') || 'ReviewsBoost website'
+          }, timestamp);
+        } catch (_) {
+          console.error('ReviewsBoost lead saved; CRM delivery could not be queued.');
+        }
+      }
       if (submissionAcknowledgements(reason).records.length) {
         try {
           acknowledgementArchived = archiveAcknowledgementRow(sheet.getParent(), sheet, sheet.getLastRow(), 'ReviewsBoost', reason);
@@ -260,6 +279,11 @@ function doPost(e) {
     return ContentService.createTextOutput(JSON.stringify({ result: 'error', error: error.toString() }))
       .setMimeType(ContentService.MimeType.JSON);
   }
+}
+
+// Install an owner-run time-driven trigger for this function after webhook setup.
+function retryCrmLeadForwarding() {
+  return drainCrmLeads_(reviewsBoostSubmissionSheet(reviewsBoostFormSettings()), 'reviewsboost');
 }
 
 // Format the owner's copy separately from the full lead record in Sheets.
