@@ -7,6 +7,8 @@ Last verified 30 November 2026, Toronto time.
 - [21 new free directory requests](#free-directory-requests), with two acknowledgments
 - [20 free off-site articles](#off-site-articles) on ReviewsBoost Field Notes and ReviewsBoost Business Desk
 - [Four marketplace checks](#marketplace-checks) and [nine paid placements for review](#paid-placements-to-evaluate)
+- [Six direct enquiries to publishers found through Vefogix and PRPosting](#direct-outreach-from-vefogix-and-prposting)
+- [30 November SEO sprint outreach and publications](#30-november-seo-sprint-outreach-and-publications)
 - [35 existing articles and resources from the main-site feed](#main-site-article-inventory)
 
 Campaign spend was **CA$0**. The 30 domains supplied as existing backlinks and earlier ReviewsBoost recipients were screened out. Publishers were chosen for their relevance to Canadian business owners, especially owners and operators in healthcare, home services, retail, hospitality and local services.
@@ -170,6 +172,53 @@ The first two fit a small regional test. Specialist dental and pharmacy channels
 | [Ranksul](https://ranksul.com/marketplace/ca/) | Public Canada list had 46. Published link types, delivery estimates and reported traffic were visible. | Toronto Star and Canadian Business were listed as dofollow, and Digital Journal as offering more than one link type. Individual pricing was on request. The listings are useful for comparing the shortlist, with audience fit and quote still to confirm. |
 
 All marketplace figures are service-reported snapshots as of 30 November 2026. No marketplace purchases were made.
+
+## Direct outreach from Vefogix and PRPosting
+
+On 30 November 2026, Toronto time, ReviewsBoost sent six direct article enquiries to publishers identified through the public marketplace results. Each publisher had its own guest or sponsored article route. Postmedia received one reply on the existing thread covering the Edmonton Journal and Calgary Herald. Each email is verified in Gmail Sent. The delivery check found no failures. Rates and editorial decisions are pending. Total spend was **CA$0**.
+
+| Publisher | Marketplace source | Direct route | Pitched topic | Submission receipt |
+| --- | --- | --- | --- | --- |
+| Postmedia Solutions | [Vefogix listing](https://www.vefogix.com/link-building-services/canada/) | lapa@postmedia.com · [Publisher route](https://view.ceros.com/postmedia-network/readers-choice-awards-edmonton-3-1) | What Alberta service businesses should do when a questionable Google review appears | [Gmail Sent](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a22fa4d5e903521) |
+| Muslim Link | [Vefogix listing](https://www.vefogix.com/website/muslimlink.ca) | write@muslimlink.com · [Publisher route](https://muslimlink.com/ca/write-for-us) | How Canadian clinic teams can respond to public reviews without revealing patient information | [Gmail Sent](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a22fa4d7bb48273) |
+| Baron Mag | [PRPosting listing](https://prposting.com/publishers?countries%5B%5D=41&categories%5B%5D=29) | leonardo@extracaramel.tv · [Publisher route](https://baronmag.ca/advertise-with-us/) | Routine de triage des avis Google pour les cafés et les épiceries de spécialité du Québec | [Gmail Sent](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a22fa4d915fd022) |
+| VintageBash | [PRPosting listing](https://prposting.com/publishers?countries%5B%5D=41&categories%5B%5D=32) | hello@vintagebash.ca · [Publisher route](https://www.vintagebash.ca/advertise-with-us/) | Who handles a Google review when the venue and event vendors share the customer experience? | [Gmail Sent](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a22fa4daba16a10) |
+| Flanelle Magazine | [PRPosting listing](https://prposting.com/publishers?countries%5B%5D=41&categories%5B%5D=16) | info@flanellemag.com · [Publisher route](https://flanellemag.com/media-kit/) | A Google Business Profile checklist for a boutique’s first pop-up | [Gmail Sent](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a22fa5a2e863ce4) |
+| Restaurant Web X | [Vefogix listing](https://www.vefogix.com/website/restaurantwebx.com) | advertising@restaurantwebx.com · [Publisher route](https://restaurantwebx.com/advertise/) | A weekly review checklist for independent Canadian restaurants juggling walk-ins and pickup | [Gmail Sent](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a22fa5a4a979166) |
+
+The full Vefogix catalogue and additional PRPosting results require sign-in. Muslim Link’s Vefogix listing showed offline when checked, and the publisher’s own contributor page provided an active contact route.
+
+## 30 November SEO sprint outreach and publications
+
+Each send below used the outlet’s contributor or support route. The DesignRush request concerns accuracy of an existing listing. All times and dates in this register use Toronto time. Spend was **CA$0**.
+
+| Outlet | Contact | Route | Pitched resource or request | Gmail Sent |
+| --- | --- | --- | --- | --- |
+| Canadian Franchise Magazine | vikki@cgbpublishing.com | [Official route or reply](https://canadianfranchisemagazine.com/expert-advice) | Who controls the Google Business Profile before a franchisee opens? | [1a22fb03c0eae037](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a22fb03c0eae037) |
+| Build Canada Magazine | editor@build-canada.ca | [Official route or reply](https://build-canada.ca/contact/) | A Google profile and review handoff for builders moving or closing a sales centre | [1a22fb043fcd4a9a](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a22fb043fcd4a9a) |
+| UBC Library Small Business Accelerator | lib.sba@ubc.ca | [Official route or reply](https://sba.ubc.ca/expectations-guest-bloggers-0) | A published guide for entrepreneurs testing their Google review link and QR code | [1a22fb046dc5af30](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a22fb046dc5af30) |
+| WeBC | skillsdevelopment@we-bc.ca | [Official route or reply](https://we-bc.ca/programs-services/skills-development/workshops/) | A short exercise for B.C. shops testing the review QR codes they give customers | [1a22fb04b96bcaef](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a22fb04b96bcaef) |
+| Canadian Association of Professional Dog Trainers / Forum | forumeditor@capdt.ca | [Official route or reply](https://capdt.ca/wp-content/uploads/2023/12/FORUM-Special-Edition-2023-with-Ads-PDF.pdf#page=3) | A trainer’s response workflow when a public review describes a group class | [1a22fb0546fe90e0](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a22fb0546fe90e0) |
+| Greater Sudbury Regional Business Centre | regionalbusiness@greatersudbury.ca | [Official route or reply](https://regionalbusiness.ca/seminars-events/become-a-speaker/) | Practical worksheet to go with a local search workshop for Northern Ontario storefronts | [1a22fb05873488be](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a22fb05873488be) |
+| Nanaimo Magazine / Voyager Magazine | nanaimomagazine@shaw.ca | [Official route or reply](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a22de9e3e71ce7e) | Warm follow-up about a complimentary mid-Island review workflow article under 350 words | [1a22fb4c246472cd](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a22fb4c246472cd) |
+| DesignRush Agency Support | agencysupport@designrush.com | [Official route or reply](https://www.designrush.com/agency/profile/reviewsboost) | Correction requested for outdated CAD rates, hourly field and published service-area information | [1a22fb5d0a501367](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a22fb5d0a501367) |
+| Ontario Arborist Magazine | info@isaontario.com | [2026 contributor kit](https://www.isaontario.com/wp-content/uploads/2025/10/ISAO-AuthorKit2026.pdf#page=3) | Spring 2027 synopsis on an after-hours review handoff for Ontario tree-care businesses | [1a22fbc14e28e58f](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a22fbc14e28e58f) |
+| Capterra vendor support | vendors@capterra.com | [Vendor contact](https://www.capterra.com/our-story/) | Correct obsolete review-posting plans and unsupported software features in listing 10183257 or retire the listing if a managed service is ineligible | [1a22fbfe86cff998](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a22fbfe86cff998) |
+| G2 Digital Markets listing support | listings@g2digitalmarkets.com | [Profile update instructions](https://www.softwareadvice.com/vendor-listing-faq/#update) | Same Capterra correction routed to listing support after the public vendor address returned automated instructions to create a new listing | [1a22fc481f174c7e](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a22fc481f174c7e) |
+| Hackfest Media | media@hackfest.ca | [Editorial proposals](https://media.hackfest.ca/contribuer) | French privacy walkthrough using fictional Google review screenshots and verifiable file redaction. Disclosed affiliation and AI writing assistance. | [1a22fcc057156caf](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a22fcc057156caf) |
+
+Réseau accès PME received a French workshop proposal for advising merchants on checking their Google review QR code after an agency change. The [official intake](https://eequebec.fillout.com/t/u9XEC6ozpSus) confirmed the proposal is under review and follow-up will arrive by email. It referenced the French Field Notes guide and offered a reusable worksheet. No date or fee was agreed.
+
+The Capterra vendor email returned automated instructions for creating listings. The shared G2 listings address returned an automated notice that it is no longer monitored. The [current G2 Support Center](https://support.g2.com/s/) requires sign-in to submit a case. The correction is still pending and has no confirmed support ticket.
+
+Field Notes published and verified both articles below. Each has a canonical public URL, RSS and sitemap entries, and a link to a related live ReviewsBoost resource.
+
+- [A Google review dispute is ready for assessment. What should you redact?](https://reviewsboost-field-notes.piledmotor16.chatgpt.site/articles/what-to-redact-before-a-google-review-assessment/)
+- [Votre agence change. Qui contrôle encore le code QR de vos avis Google?](https://reviewsboost-field-notes.piledmotor16.chatgpt.site/articles/code-qr-avis-google-apres-changement-agence/)
+
+### Outreach exclusions
+
+- Wayves requested to be removed. Exclude Wayves and its publisher inbox from future outreach. [Removal request](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a22de706f0ada33)
 
 ## Main-site article inventory
 
