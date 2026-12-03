@@ -146,6 +146,32 @@ Ten additional articles published on 30 November 2026. Two are on [ReviewsBoost 
 | 10 | 2026-11-30 | ReviewsBoost Field Notes | Canadian French | [Un avis Google dit que l’entrée était bloquée après le passage du chasse-neige](https://reviewsboost-field-notes.piledmotor16.chatgpt.site/articles/avis-google-deneigement-bourrelet-chasse-neige-quebec/) | Public HTTP 200 and feed verified |
 
 
+## 2 December 2026 province-focused publishing batch
+
+The five platforms each have three original articles prepared. Twelve articles are public and link to ReviewsBoost.ca, three each on Blogger, Substack, Wix and WordPress.com. Those twelve cover all ten provinces. Each public page returned HTTP 200 and displayed the Google reviews headline and a clickable ReviewsBoost.ca link in the article. The title edits retained the published URLs. All three Substack articles were published on the web only.
+
+| Platform | Province | Article | Publishing status |
+| --- | --- | --- | --- |
+| Blogger | Nova Scotia | [How Nova Scotia tour operators can respond to Google reviews about cancellations](offsite-2026-12-02/blogger/nova-scotia-tour-cancellation-refund-review.md) | [Live and link verified](https://reviewsboostcanada.blogspot.com/2026/12/what-nova-scotia-tour-operators-can-do.html) |
+| Blogger | Ontario | [How Ontario dental clinics can respond to negative Google reviews](offsite-2026-12-02/blogger/ontario-dental-missed-appointment-review.md) | [Live and link verified](https://reviewsboostcanada.blogspot.com/2026/12/how-ontario-dental-clinic-can-answer.html) |
+| Blogger | Saskatchewan | [How Saskatchewan contractors can handle Google reviews about disputed invoices](offsite-2026-12-02/blogger/saskatchewan-contractor-quote-invoice-review.md) | [Live and link verified](https://reviewsboostcanada.blogspot.com/2026/12/when-saskatchewan-contractors-google.html) |
+| Medium | Alberta | [How Alberta auto repair shops can respond to Google reviews about repair costs](offsite-2026-12-02/medium/alberta-auto-repair-estimate-handoff.md) | Draft ready for manual publication |
+| Medium | British Columbia | [How British Columbia optometry practices can handle Google reviews across locations](offsite-2026-12-02/medium/british-columbia-optometry-review-routing.md) | Draft ready for manual publication |
+| Medium | Manitoba | [How Manitoba hotels can respond to negative Google reviews about parking](offsite-2026-12-02/medium/manitoba-hotel-winter-parking-review.md) | Draft ready for manual publication |
+| Substack | New Brunswick | [How New Brunswick contractors can handle Google reviews in English and French](offsite-2026-12-02/substack/new-brunswick-bilingual-contractor-inbox.md) | [Live and link verified, web only](https://hanzdean.substack.com/p/a-shared-inbox-for-a-bilingual-new) |
+| Substack | Prince Edward Island | [How Prince Edward Island accommodation businesses can handle negative Google reviews](offsite-2026-12-02/substack/prince-edward-island-seasonal-stay-reopening.md) | [Live and link verified, web only](https://hanzdean.substack.com/p/how-prince-edward-island-accommodation) |
+| Substack | Québec | [How Québec salons can handle negative Google reviews after cancellations](offsite-2026-12-02/substack/quebec-salon-storm-rescheduling.md) | [Live and link verified, web only](https://hanzdean.substack.com/p/how-quebec-salons-can-handle-negative) |
+| WordPress.com | Alberta | [How Alberta real estate agents can respond to Google reviews about missed showings](offsite-2026-12-02/wordpress/alberta-real-estate-viewing-follow-up.md) | [Live and link verified](https://canadareviewworkbench.wordpress.com/2026/12/03/alberta-real-estate-viewing-follow-up/) |
+| WordPress.com | British Columbia | [How British Columbia restoration companies can respond to negative Google reviews](offsite-2026-12-02/wordpress/british-columbia-restoration-after-hours-timeline.md) | [Live and link verified](https://canadareviewworkbench.wordpress.com/2026/12/03/british-columbia-restoration-after-hours-timeline/) |
+| WordPress.com | Ontario | [How Ontario physiotherapy clinics can respond to Google reviews about cancellation fees](offsite-2026-12-02/wordpress/ontario-physio-late-cancellation-fee-workflow.md) | [Live and link verified](https://canadareviewworkbench.wordpress.com/2026/12/03/ontario-physio-late-cancellation-fee-workflow/) |
+| Wix | Manitoba | [How Manitoba snow-clearing companies can respond to negative Google reviews](offsite-2026-12-02/wix/manitoba-snow-clearance-dispatch-reviews.md) | [Live and link verified](https://arthur31761.wixsite.com/canadian-feedback-fi/post/a-dispatch-checklist-for-manitoba-snow-clearing-teams-after-a-storm) |
+| Wix | Newfoundland and Labrador | [How Newfoundland and Labrador contractors can handle Google reviews about delays](offsite-2026-12-02/wix/newfoundland-labrador-ferry-trades-updates.md) | [Live and link verified](https://arthur31761.wixsite.com/canadian-feedback-fi/post/how-newfoundland-and-labrador-trades-can-update-customers-when-a-ferry-delays-the-job) |
+| Wix | Québec | [How Québec restaurants can manage Google reviews in French and English](offsite-2026-12-02/wix/quebec-restaurant-bilingual-review-handoff.md) | [Live and link verified](https://arthur31761.wixsite.com/canadian-feedback-fi/post/a-better-google-review-handoff-for-bilingual-restaurant-teams-in-qu%C3%A9bec) |
+
+The [Blogger](offsite-2026-12-02/blogger-blog-import.atom), [WordPress.com](offsite-2026-12-02/wordpress-blog-import.xml) and [Wix](offsite-2026-12-02/wix-blog-import.xml) files were imported into [ReviewsBoost Business Desk](https://reviewsboostcanada.blogspot.com/), [Canada Review Workbench](https://canadareviewworkbench.wordpress.com/) and [Canadian Feedback Field Notes](https://arthur31761.wixsite.com/canadian-feedback-fi), respectively. WordPress.com uses UTC for the URL dates. [Medium’s rules](https://help.medium.com/hc/en-us/articles/213477928-Medium-Rules) require a person to publish the three prepared Medium posts through the regular editor.
+
+The [Medium publishing copy](offsite-2026-12-02/medium/ready-to-paste.html) has separate headline and article copy controls for the three drafts, with the source links and opening AI disclosure included. Record public links for the three titles after publication.
+
 ## Paid placements to evaluate
 
 The first two fit a small regional test. Specialist dental and pharmacy channels make more sense with a relevant landing page and a clear way to track completed assessments. Compare eventual quotes by expected cost per qualified Canadian enquiry. Ask publishers about online publication, link terms, placement duration and reporting before evaluating cost. Dollar figures reproduce public rate cards. Confirm billing currency where a publisher uses only a dollar sign.
@@ -219,6 +245,32 @@ Field Notes published and verified both articles below. Each has a canonical pub
 ### Outreach exclusions
 
 - Wayves requested to be removed. Exclude Wayves and its publisher inbox from future outreach. [Removal request](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a22de706f0ada33)
+
+## 2 December Canadian competitor backlink outreach
+
+Six first-contact enquiries were sent from the connected Gmail account. Each recipient address and domain was checked in Sent before and after sending. No earlier message to any of the six domains was found. The article cap is **US$150 total**. Spend was $0. Publication and profile links are pending.
+
+| Publisher or directory | Existing competitor backlink | Contact | Request | Evidence |
+| --- | --- | --- | --- | --- |
+| The CMO | [Erase.com](https://thecmo.com/tools/erase-com-review/) | paul.hiebert@bwz.com | Pitched a review-routing checklist for marketing teams serving multi-location businesses. Asked for the editorial route and any all-in fee. | [Gmail Sent](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a2394baf1e70a4a) |
+| Global News | [Reputation.ca](https://globalnews.ca/news/3368180/jian-ghomeshi-new-project-podcast/) | globalnational@globalnews.ca | Offered source commentary and a staff checklist for a follow-up to its Canadian fake-review story. The competitor link is from earlier unrelated reporting. | [Gmail Sent](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a2394bb257c7b3e) |
+| TechBehemoths | [Erase.com](https://techbehemoths.com/company/erase-com) | help@techbehemoths.com | Asked about free eligibility and a public website link in its Canadian reputation management category. | [Gmail Sent](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a2394bb58fe3c50) |
+| Cylex Canada | [Guaranteed Removals](https://www.cylex-canada.ca/company/guaranteed-removals-24057982.html) | info@cylex.ca | Requested the free listing route for a business serving Canada online. Its competitor link uses a Cylex redirect. | [Gmail Sent](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a2394a3d85bcc9a) · [Acknowledgement](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a2394a5411797fc) |
+| Crunchbase | [Reputation.ca](https://www.crunchbase.com/organization/reputation-ca-ltd) | support@crunchbase.com | Asked for the free organisation profile route and business-verification requirements. Support ticket 2847824 acknowledged. | [Gmail Sent](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a2394a415f20fa3) · [Acknowledgement](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a2394a5188b5e8a) |
+| Trustindex | [Guaranteed Removals](https://www.trustindex.io/reviews/www.guaranteedremovals.com) | support@trustindex.io | Asked about a verified public review summary with a site link on the Free plan. | [Gmail Sent](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a2394bb123c39e5) |
+
+The [BBB free profile](https://www.bbb.org/get-listed) and [Trustpilot Canada free business profile](https://help.trustpilot.com/s/article/Claim-your-business-profile?language=en_US) are qualified free routes that require an accessible browser and business verification. The comparable sources are [BBB’s Reputation.ca profile](https://www.bbb.org/ca/on/toronto/profile/public-relations-counselor/reputationca-0107-1362556) and [Trustpilot’s Erase.com profile](https://ca.trustpilot.com/review/erase.com). A BBB submission must use the actual business location and confirm geographic coverage. OnlineReputation.services was skipped because a prior ReviewResolve form attempt is already in that brand’s register.
+
+### Additional publisher enquiries
+
+Two new pitches were sent after searching Gmail Sent for each address and domain. Both appear in Sent. Spend was $0 and the US$150 per article cap remains in place. Placement and all-in fees are pending.
+
+| Publisher | Competitor link evidence | Request and price | Sent evidence |
+| --- | --- | --- | --- |
+| The Seeker | Its [Canadian review-removal comparison](https://theseeker.ca/2026/08/the-5-best-companies-that-remove-google-reviews-in-canada/) links to Reputation.ca's ReviewsCaster product. | Pitched a Cornwall-area checklist for a suspicious Google review spike. [Rates](https://theseeker.ca/partner-signup/) list $60 for a first article under 1,000 words. Requested currency and total. | [Gmail Sent](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a23973d0febfaed) |
+| Troy Media | Its [Canadian reputation management comparison](https://troymedia.com/joint-venture/the-5-best-online-reputation-management-companies-in-canada/) directly links to Reputation.ca. | Asked the [editorial desk](https://troymedia.com/become-a-troy-media-contributor/) about a one-off Canadian small-business commentary, its link policy and any fee. The advertised $249/month contributor plan is separate. | [Gmail Sent](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a239761f7458291) |
+
+Skipped Oral Health Group because [ReviewsBoost had already pitched it](https://mail.google.com/mail/u/?authuser=hanzdeanblack%40gmail.com#all/1a22090e335d3ae8). [NCR NOW already links to ReviewsBoost](https://ncrnow.ca/2026/11/06/google-review-removal-companies-in-canada-options-for-local-businesses/). Other verified examples include [The Best Toronto’s roundup](https://www.thebesttoronto.com/top-pr-agency-toronto/) linking to Reputation.ca and Guaranteed Removals, [Burlington Chamber’s awards coverage](https://www.burlingtonchamber.com/2020-virtual-gala/) linking to Guaranteed Removals, and [CEOWORLD’s interview](https://ceoworld.biz/2026/05/21/cenk-uzunkaya-on-why-online-reputation-now-shapes-business-survival/) linking to Erase.com with `nofollow`. No new email to any of those three in this round.
 
 ## Main-site article inventory
 

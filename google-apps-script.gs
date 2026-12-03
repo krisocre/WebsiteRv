@@ -181,15 +181,6 @@ function doPost(e) {
         error: inputErrors[invalidField]
       })).setMimeType(ContentService.MimeType.JSON);
     }
-    var formLabels = {
-      remove_reviews: 'New Review Removal Request',
-      quote_request: 'New Reputation Assessment Request'
-    };
-    var formLabel = formLabels[formType];
-    var platformMatch = selectedPlan.match(/^(Google|Facebook|Yelp|Tripadvisor|Trustpilot|Glassdoor)\b/i);
-    var platformName = platformMatch ? platformMatch[1] : 'Public business';
-    if (formType === 'remove_reviews') formLabel = 'New ' + platformName + ' Review Removal Request';
-
     // Keep the existing 12-column sheet layout:
     // Timestamp | Selected Plan | Full Name | Business Name | Email | Phone |
     // Preferred Contact | Contact Detail | Profile URL | Review Count | Review Links | Reason
@@ -246,14 +237,14 @@ function doPost(e) {
       lock.releaseLock();
     }
 
-    var subject = formLabel + ' from ' + fullName.replace(/[\r\n]+/g, ' ').slice(0, 160);
-    var body = reviewsBoostOwnerEmail(fullName, businessName, email,
-      field('business_url'), field('review_links'), field('reason'), referenceLine);
-
     var myEmail = settings.notificationEmail;
     var notificationSent = false;
     // A mail failure must not turn an already-saved lead into an error response.
-    try { MailApp.sendEmail(myEmail, subject, body); notificationSent = true; }
+    try {
+      var body = reviewsBoostOwnerEmail(fullName, businessName, email, reviewCount, data);
+      MailApp.sendEmail(myEmail, 'New lead from ReviewsBoost.ca', body);
+      notificationSent = true;
+    }
     catch (notificationError) { console.error('Owner notification failed for ' + requestId); }
     if (SEND_CUSTOMER_RECEIPTS && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) && email.length <= 254) {
       try {
@@ -287,46 +278,59 @@ function retryCrmLeadForwarding() {
 }
 
 // Format the owner's copy separately from the full lead record in Sheets.
-function reviewsBoostOwnerEmail(name, business, email, profile, reviews, reason, referenceLine) {
-  var sections = ['Name: ' + name + '\nBusiness name: ' + business + '\nEmail: ' + email];
-  var links = new Map();
-  function addLink(entry) {
-    if (entry && entry !== 'N/A' && !links.has(entry)) links.set(entry, links.size + 1);
-  }
-  function listedUrls(line) {
-    var parts = line.trim().split(/\s+/);
-    return parts.every(function (part) { return /^(?:https?:\/\/|www\.)\S+$/i.test(part); }) ? parts : [];
-  }
-  [profile, reviews].forEach(function (field) {
-    field.split(/\r?\n/).forEach(function (line) {
-      var urls = listedUrls(line);
-      if (urls.length) urls.forEach(addLink);
-      else addLink(line.trim()); // A profile field can also contain identifying text.
+function reviewsBoostOwnerEmail(name, business, email, count, data) {
+  var links = new Set();
+  var webLink = /^(?:https?:\/\/)?(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{2,59})(?::\d{1,5})?(?:[/?#][^\s<>"']*)?$/i;
+  var googleReviewLink = /^(?:https?:\/\/)?(?:(?:share\.google|maps\.app\.goo\.gl|g\.page)\/|goo\.gl\/maps\/|maps\.google\.(?:com|ca|co\.uk)\/|(?:www\.)?google\.(?:com|ca|co\.uk)\/maps(?:[/?#]|$)|search\.google\.com\/local\/(?:reviews|writereview)\?)/i;
+  function readLinks(value, fromNotes) {
+    String(value || '').split(/\r?\n/).forEach(function (line) {
+      if (fromNotes && /^(?:\[(?:Traffic Source|Referring website):|(?:Request reference|Submission page|Policy snapshot|Terms|Privacy):)/i.test(line.trim())) return;
+      var tokens = line.trim().split(/[\s<>"“”]+/);
+      var standalone = tokens.every(function (token) { return webLink.test(token); });
+      tokens.forEach(function (token) {
+        if (!standalone) token = token.replace(/^[([]+|[).,;:!\]]+$/g, '');
+        if (fromNotes && !standalone && !googleReviewLink.test(token)) return;
+        if (webLink.test(token)) links.add(/^https?:\/\//i.test(token) ? token : 'https://' + token);
+      });
     });
-  });
-
-  var notes = notificationBodyWithoutAcknowledgement(reason).trim()
-    .replace(/^\[Traffic Source: [^\]\r\n]+\](?:\r?\n|$)(?:\[Referring website: [^\]\r\n]+\](?:\r?\n|$))?/, '')
-    .split(/\r?\n/).filter(function (line) {
-      var urls = listedUrls(line);
-      urls.forEach(addLink);
-      return !urls.length && line.trim() !== referenceLine && !links.has(line.trim());
-    }).join('\n');
-  var hasLinkReference = false;
-  notes = notes.replace(/(?:https?:\/\/|www\.)[^\s<>"']+/gi, function (token) {
-    // Keep an inline reference readable when the same URL is already listed above.
-    var url = links.has(token) ? token : token.replace(/[.,;:!?)}\]]+$/, '');
-    if (!links.has(url)) return token;
-    hasLinkReference = true;
-    return '[' + links.get(url) + ']' + token.slice(url.length);
-  }).trim();
-  if (links.size) {
-    var items = [];
-    links.forEach(function (number, entry) { items.push((hasLinkReference ? '[' + number + '] ' : '') + entry); });
-    sections.push('Links:\n' + items.join('\n'));
   }
-  if (notes) sections.push('Extra context:\n' + notes);
-  return sections.join('\n\n');
+  readLinks(data.business_url);
+  readLinks(data.review_links);
+  readLinks(notificationBodyWithoutAcknowledgement(data.reason), true);
+
+  return [
+    'Website: ReviewsBoost.ca',
+    'Name: ' + name.replace(/[\r\n]+/g, ' '),
+    'Business: ' + business.replace(/[\r\n]+/g, ' '),
+    'Email: ' + email,
+    'Links: ' + (links.size ? Array.from(links).join('\n  ') : 'Not provided'),
+    'Reviews requested: ' + (count === 'N/A' ? 'Not provided' : count),
+    'Paid: ' + reviewsBoostPaidStatus(data)
+  ].join('\n');
+}
+
+function reviewsBoostPaidStatus(data) {
+  var channels = [
+    ['paid_google', 'Paid - Google Ads', 'Yes', 'Google Ads'],
+    ['paid_other', 'Paid - Other campaign', 'Yes', 'Other campaign'],
+    ['organic_google', 'Organic - Google', 'No', 'Google organic'],
+    ['organic_bing', 'Organic - Bing', 'No', 'Bing organic'],
+    ['organic_other', 'Organic - Other search', 'No', 'Other organic search'],
+    ['referral', 'Referral / other', 'Unknown', 'Referral']
+  ];
+  // Older clients recorded the classification only at the beginning of Reason.
+  var legacy = /^\[Traffic Source: ([^\]\r\n]+)\](?:\r?\n\[Referring website: ([^\]\r\n]+)\])?(?=\r?\n|$)/.exec(String(data.reason || ''));
+  var channel = channels.find(function (item) {
+    return data.traffic_source != null ? item[0] === data.traffic_source : legacy && item[1] === legacy[1];
+  });
+  var detail = channel ? [channel[3]] : [];
+  var knownPrefix = legacy && (legacy[1] === 'Direct / unknown' || channels.some(function (item) { return item[1] === legacy[1]; }));
+  var host = String(data.referring_website != null ? data.referring_website : (knownPrefix && legacy[2]) || '').toLowerCase();
+  if (host.length <= 253 && /^(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]{2,59})$/.test(host) &&
+      !/(^|\.)reviewsboost\.ca$|\.(?:localhost|local|localdomain|internal|intranet|lan|home|test|example|invalid|onion)$|\.arpa$/.test(host)) {
+    detail.push(host);
+  }
+  return (channel ? channel[2] : 'Unknown') + (detail.length ? ' (' + detail.join(', ') + ')' : '');
 }
 
 function reviewsBoostFormSettings() {

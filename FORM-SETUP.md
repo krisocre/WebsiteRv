@@ -2,7 +2,7 @@
 
 ## Owner notification format
 
-The owner email shows the contact name, business name and email address, followed by any supplied links and extra context. The full lead record, including attribution, request reference and optional phone number, remains in the leads sheet. This format supersedes the earlier email examples below.
+Each owner email identifies ReviewsBoost.ca and lists the contact name, business, email address, supplied links, number of reviews requested and paid traffic status. The Paid line identifies the channel and includes the referring hostname when supplied. Paid campaigns show Yes, organic search shows No, and referrals or unclassified visits show Unknown. The sheet retains the full record, including comments, phone and request reference. This format supersedes earlier email examples below.
 
 Copy this site's complete [google-apps-script.gs](google-apps-script.gs) into `Code.gs` in the existing ReviewsBoost Forms - Turnstile project. Save and edit the current web app deployment under **Deploy > Manage deployments > Edit > New version > Deploy**. Keep its existing URL and Script Properties.
 

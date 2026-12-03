@@ -73,7 +73,7 @@ test('required fields, email format and numeric quantities still apply',()=>{
   }
 });
 
-test('previously filtered content is saved and sent to the owner',()=>{
+test('previously filtered content still saves in the sheet and only requested fields enter the email',()=>{
   const cases=[
     {full_name:'$4,000 PROMO https://www.google.com/share.google?q=TEST'},
     ...['\uFF04 Bonus','\uFE69 Bonus','https://example.invalid','www.example.invalid','John\nSmith','12345','A'.repeat(151)].map(full_name=>({full_name})),
@@ -87,7 +87,11 @@ test('previously filtered content is saved and sent to the owner',()=>{
     const b=backend(),result=b.run(values);assert.equal(result.result,'success');assert.equal(b.rows.length,1);
     const [field,value]=Object.entries(values)[0],expected=value.trim();
     assert.ok(String(b.rows[0][columns[field]]).includes(expected),field+' must reach the sheet');
-    assert.equal(b.mails[0][2].includes(expected),!['contact_detail','phone_number'].includes(field),field+' follows the owner email field list');
+    if (['business_name','full_name','email_address'].includes(field)) {
+      assert.ok(b.mails[0][2].includes(expected.replace(/[\r\n]+/g,' ')),field+' in owner email');
+    } else {
+      assert.ok(!b.mails[0][2].includes(expected),field+' example is not a link or requested contact field');
+    }
   }
 });
 
@@ -99,14 +103,27 @@ test('profile accepts blank values, free text, any URL format and long text with
   }
 });
 
-test('attribution stays in the existing sheet notes and customer context reaches the email',()=>{
-  for(const [traffic_source,label] of [['paid_google','Paid - Google Ads'],['organic_google','Organic - Google'],['organic_bing','Organic - Bing'],['PRIVATE_EMAIL','Direct / unknown'],['toString','Direct / unknown']]){
+test('owner sees the paid status and source hostname while the lead sheet keeps its exact notes',()=>{
+  for(const [traffic_source,label,status] of [
+    ['paid_google','Paid - Google Ads','Yes (Google Ads, news.example.ca)'],
+    ['paid_other','Paid - Other campaign','Yes (Other campaign, news.example.ca)'],
+    ['organic_google','Organic - Google','No (Google organic, news.example.ca)'],
+    ['organic_bing','Organic - Bing','No (Bing organic, news.example.ca)'],
+    ['organic_other','Organic - Other search','No (Other organic search, news.example.ca)'],
+    ['referral','Referral / other','Unknown (Referral, news.example.ca)'],
+    ['unknown','Direct / unknown','Unknown (news.example.ca)'],
+    ['toString','Direct / unknown','Unknown (news.example.ca)']
+  ]){
     const b=backend();const reason='[Traffic Source: '+label+']\n[Referring website: news.example.ca]\nCustomer context';
     assert.equal(b.run({traffic_source,reason}).result,'success');
-    assert.doesNotMatch(b.mails[0][2],/Traffic Source|Referring website|news\.example\.ca|Request reference/);
+    assert.ok(b.mails[0][2].endsWith('Paid: '+status));
+    assert.doesNotMatch(b.mails[0][2],/Traffic Source|Referring website|Customer context|Request reference/);
     assert.equal(b.rows[0].length,12);assert.ok(b.rows[0][11].startsWith(reason));
-    assert.match(b.mails[0][2],/Extra context:\nCustomer context$/);
-    assert.ok(!b.mails[0][2].includes('PRIVATE_EMAIL'));
+  }
+  for(const badHost of ['https://private.example.ca/path?x=private','test@private.example.ca','host.internal','www.reviewsboost.ca']){
+    const b=backend();
+    assert.equal(b.run({traffic_source:'unknown',referring_website:badHost,reason:'[Traffic Source: Paid - Google Ads]\n[Referring website: older.example.ca]'}).result,'success');
+    assert.ok(b.mails[0][2].endsWith('Paid: Unknown'));
   }
 });
 
@@ -119,7 +136,7 @@ test('email and main sheet notes exclude generated acknowledgement; hidden audit
   assert.equal(b.book.audit().hidden,true);assert.ok(b.book.audit().rows[0][5].includes(record));
   const body=b.mails[0][2];assert.ok(!body.includes('[Submission acknowledgement]'));assert.ok(!body.includes('Client-device time:'));
   for(const text of ['Keep all customer notes.','Keep this trailing customer detail.','Traffic Source: Paid - Google Ads','Request reference: RB-']){
-    assert.equal(body.includes(text),text.startsWith('Keep'),text);assert.ok(b.rows[0][11].includes(text),text);
+    assert.ok(!body.includes(text),text);assert.ok(b.rows[0][11].includes(text),text);
   }
   const emailCount=b.mails.length;assert.equal(b.run({reason}).result,'success');
   assert.equal(b.rows.length,1);assert.equal(b.mails.length,emailCount);assert.equal(b.book.audit().rows.length,1);
@@ -132,28 +149,50 @@ test('email and main sheet notes exclude generated acknowledgement; hidden audit
   assert.equal(clean(literal),literal,'Do not delete unrelated customer wording');
 });
 
-test('owner gets only the contact block when no links or customer comments were entered',()=>{
+test('minimal email reports the real site and unknown referral spend with no submitted link',()=>{
   const b=backend(),metadata='[Traffic Source: Referral / other]\n[Referring website: publisher.example.ca]\nRequest reference: '+b.data.request_id;
   assert.equal(b.run({business_url:'',review_links:'',reason:metadata}).result,'success');
-  assert.equal(b.mails[0][2],'Name: Élodie\nBusiness name: =HYPERLINK("bad")\nEmail: test@example.ca');
+  assert.equal(b.mails[0][2],'Website: ReviewsBoost.ca\nName: Élodie\nBusiness: =HYPERLINK("bad")\nEmail: test@example.ca\nLinks: Not provided\nReviews requested: 3\nPaid: Unknown (Referral, publisher.example.ca)');
   assert.equal(b.rows[0][5],'514-555-0100');assert.equal(b.rows[0][11],metadata);
 });
 
 test('a link-only comment supplies a Links section even with both dedicated fields empty',()=>{
   const b=backend(),link='https://maps.app.goo.gl/one';
   assert.equal(b.run({business_url:'',review_links:'',reason:link+'\n'+link}).result,'success');
-  assert.ok(b.mails[0][2].endsWith('\n\nLinks:\n'+link));
+  assert.ok(b.mails[0][2].includes('\nLinks: '+link+'\nReviews requested: 3\n'));
+  assert.equal(b.mails[0][2].split(link).length,2);
   assert.doesNotMatch(b.mails[0][2],/Extra context/);
 });
 
-test('duplicate links are listed once while genuine concern, context and free-text profile survive',()=>{
+test('a ten-review French organic lead produces just the seven requested fields',()=>{
+  const b=backend(),profile='https://share.google/ExampleAutoShop';
+  const reason='[Traffic Source: Organic - Google]\n[Referring website: www.google.com]\nAucune expérience réelle\nRequest reference: '+b.data.request_id;
+  assert.equal(b.run({
+    full_name:'Camille Leblanc',business_name:'Atelier Démo',email_address:'camille@example.ca',
+    business_url:profile,review_links:'',review_count:'10',selected_plan:'Google Review Removal - 10 reviews - $450 upfront',
+    traffic_source:'organic_google',referring_website:'www.google.com',reason
+  }).result,'success');
+  assert.equal(b.mails[0][2],['Website: ReviewsBoost.ca','Name: Camille Leblanc','Business: Atelier Démo','Email: camille@example.ca',
+    'Links: '+profile,'Reviews requested: 10','Paid: No (Google organic, www.google.com)'].join('\n'));
+  assert.equal(b.rows[0][11],reason);
+});
+
+test('a Google review link in prose reaches the links field without forwarding the surrounding notes',()=>{
+  const b=backend(),link='https://share.google/Example123',second='maps.app.goo.gl/Example456';
+  const reason='[Traffic Source: Referral / other]\n[Referring website: partner.example.ca]\nVoici l’avis : '+link+
+    '. Another one: ('+second+'). Billing records are at https://private.example.ca/billing.\nSubmission page: https://share.google/wrong';
+  assert.equal(b.run({business_url:'',review_links:'',reason}).result,'success');
+  assert.ok(b.mails[0][2].includes('Links: '+link+'\n  https://'+second+'\n'));
+  assert.doesNotMatch(b.mails[0][2],/Billing|private\.example|wrong|Voici/);
+});
+
+test('deduplicates links, recognizes schemeless Maps links and excludes free-text fields from the owner summary',()=>{
   const b=backend(),first='https://maps.app.goo.gl/first',second='https://maps.app.goo.gl/second';
   const reason=['[Traffic Source: Paid - Google Ads]','[Referring website: google.ca]','Aucune expérience réelle',
     'See '+first+'.',second,'Request reference: our customer ticket','Request reference: '+b.data.request_id].join('\r\n');
-  assert.equal(b.run({business_url:first,review_links:first+' '+second+'\n'+second+'\nShop opposite the station',reason}).result,'success');
-  const expected=['Name: Élodie','Business name: =HYPERLINK("bad")','Email: test@example.ca','','Links:',
-    '[1] '+first,'[2] '+second,'[3] Shop opposite the station','','Extra context:','Aucune expérience réelle',
-    'See [1].','Request reference: our customer ticket'].join('\n');
+  assert.equal(b.run({business_url:first,review_links:first+' '+second+'\n'+second+'\nShop opposite the station\nshare.google/another',reason,website:'untrusted.example.com'}).result,'success');
+  const expected=['Website: ReviewsBoost.ca','Name: Élodie','Business: =HYPERLINK("bad")','Email: test@example.ca',
+    'Links: '+first,'  '+second,'  https://share.google/another','Reviews requested: 3','Paid: Yes (Google Ads, google.ca)'].join('\n');
   assert.equal(b.mails[0][2],expected);
   assert.equal(b.rows[0][11],reason);
 });
@@ -184,29 +223,21 @@ test('rate limit applies to customer acknowledgements, not storage',()=>{
   const b=backend(); b.run(); b.run({request_id:'RB-00000000-0000-4000-8000-000000000002'});
   assert.equal(b.rows.length,2); assert.equal(b.mails.length,3);
 });
-test('every service creates the correct owner email and a customer acknowledgement',()=>{
-  const services = [
-    ['Google Review Removal - 1 review','New Google Review Removal Request',false],
-    ['Facebook Review Removal - 1 review','New Facebook Review Removal Request',false],
-    ['Yelp Review Removal - 1 review','New Yelp Review Removal Request',false],
-    ['Tripadvisor Review Removal - 1 review','New Tripadvisor Review Removal Request',false],
-    ['Trustpilot Review Removal - 1 review','New Trustpilot Review Removal Request',false],
-    ['Glassdoor Review Removal - 1 review','New Glassdoor Review Removal Request',false],
-    ['Google Review Removal - 1 review','New Google Review Removal Request',true]
-  ];
-  services.forEach(([plan, subject, french], index)=>{
+test('all forms get a branded owner email and keep their original customer acknowledgement',()=>{
+  for (const french of [false,true]) {
     const b=backend();
-    assert.equal(b.run({selected_plan:plan,locale:french?'fr-CA':'en-CA',request_id:'RB-00000000-0000-4000-8000-'+String(index).padStart(12,'0')}).result,'success');
+    assert.equal(b.run({locale:french?'fr-CA':'en-CA'}).result,'success');
     assert.equal(b.mails.length,2);
     assert.equal(b.mails[0][0],'support@reviewsboost.ca');
-    assert.match(b.mails[0][1],new RegExp('^'+subject));
+    assert.equal(b.mails[0][1],'New lead from ReviewsBoost.ca');
     assert.equal(b.mails[1][0].to,'test@example.ca');
     assert.match(b.mails[1][0].subject,french?/Votre demande/:/Your ReviewsBoost request/);
-  });
+  }
   const reputation=backend();
   assert.equal(reputation.run({form_type:'quote_request',selected_plan:'Monitoring and recovery plan',review_count:'',request_id:'RB-00000000-0000-4000-8000-999999999999'}).result,'success');
   assert.equal(reputation.mails[0][0],'support@reviewsboost.ca');
-  assert.match(reputation.mails[0][1],/^New Reputation Assessment Request/);
+  assert.equal(reputation.mails[0][1],'New lead from ReviewsBoost.ca');
+  assert.match(reputation.mails[0][2],/Reviews requested: Not provided\nPaid: Unknown$/);
   assert.equal(reputation.mails[1][0].to,'test@example.ca');
 });
 test('unsupported forms are rejected before saving',()=>{
