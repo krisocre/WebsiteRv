@@ -43,6 +43,59 @@ function fixture(options = {}) {
     post:overrides=>JSON.parse(api.doPost({parameter:{...payload,'cf-turnstile-response':'LOCAL_TOKEN_'+tokens++,...overrides}}).text)};
 }
 
+test(brand + ': saved lead attempts CRM after releasing the lock and can be retried safely', () => {
+  const f = fixture();
+  const requestId = 'RB-00000000-0000-4000-8000-000000000002';
+  const calls = [];
+  f.api.queueCrmLead_ = (sheet, row, brandId, lead) => {
+    assert.equal(f.locked(), true);
+    assert.equal(f.book.rows.length, 1);
+    calls.push(['queue', row, brandId, lead.requestRef]);
+  };
+  f.api.forwardQueuedCrmLead_ = (sheet, row, brandId, reference) => {
+    assert.equal(f.locked(), false);
+    calls.push(['forward', row, brandId, reference]);
+    throw new Error('Synthetic CRM unavailable');
+  };
+  assert.equal(f.post({ request_id: requestId }).result, 'success');
+  assert.equal(f.post({ request_id: requestId }).result, 'success');
+  assert.deepEqual(calls, [['queue', 2, 'reviewsboost', requestId], ['forward', 2, 'reviewsboost', requestId]]);
+  assert.equal(f.book.rows.length, 1);
+  assert.equal(f.emails.length, 1);
+});
+
+test(brand + ': forwards an accepted legacy contact email regardless of preferred method', () => {
+  const f = fixture();
+  const email = 'legacy@example.invalid';
+  const forwarded = [];
+  f.api.queueCrmLead_ = (_sheet, _row, brandId, lead) => {
+    assert.equal(brandId, 'reviewsboost');
+    forwarded.push(lead);
+  };
+  const result = f.post({ email_address: '', contact_method: 'WhatsApp', contact_detail: email });
+  assert.equal(result.result, 'success');
+  assert.equal(result.acknowledgement_archived, true);
+  assert.equal(f.book.rows[0][4], email);
+  assert.equal(f.book.rows[0][6], 'WhatsApp');
+  assert.equal(forwarded.length, 1);
+  assert.equal(forwarded[0].email, email);
+  assert.equal(forwarded[0].phone, '');
+  assert.ok(!forwarded[0].context.includes('[Submission acknowledgement]'));
+  assert.ok(f.book.audit().rows[0][5].includes('[Submission acknowledgement]'));
+});
+
+test(brand + ': blank, phone-only and malformed legacy contact values cannot replace a required email', () => {
+  for (const contact_detail of ['', '+1 416 555 0100', 'invalid@']) {
+    const f = fixture();
+    f.api.queueCrmLead_ = () => assert.fail('An invalid lead cannot be forwarded');
+    const result = f.post({ email_address: '', contact_method: 'WhatsApp', contact_detail });
+    assert.equal(result.code, 'invalid_input');
+    assert.equal(result.field, 'email_address');
+    assert.equal(f.opens(), 0);
+    assert.equal(f.emails.length, 0);
+  }
+});
+
 test(brand + ': future lead archives the full block before cleaning email/main notes; original columns remain',()=>{
   const f=fixture(),result=f.post();assert.equal(result.result,'success');assert.equal(result.acknowledgement_archived,true);
   assert.equal(f.book.rows[0].length,width);assert.equal(f.book.audit().hidden,true);

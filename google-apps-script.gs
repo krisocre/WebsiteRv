@@ -141,7 +141,7 @@ function doPost(e) {
 
     // Support older forms that only sent the selected email/phone as contact_detail.
     if (contactInfo) {
-      if (/^Email\b/i.test(contactMethod) || (!contactMethod && contactInfo.indexOf('@') !== -1)) {
+      if (/^Email\b/i.test(contactMethod) || contactInfo.indexOf('@') !== -1) {
         email = email || contactInfo;
       } else if (/^(WhatsApp|Phone Call|SMS)$/i.test(contactMethod)) {
         phone = phone || contactInfo;
@@ -190,6 +190,7 @@ function doPost(e) {
     var row = [timestamp, selectedPlan, fullName, businessName, email, phone,
       contactMethod, contactInfo, businessUrl, reviewCount, reviewLinks, reason];
     var acknowledgementArchived = true;
+    var crmRow;
     var lock = LockService.getScriptLock();
     lock.waitLock(5000);
     try {
@@ -206,9 +207,10 @@ function doPost(e) {
         return typeof value === 'string' && value.charAt(0) === '=' ? "'" + value : value;
       }));
       SpreadsheetApp.flush();
+      var savedRow = sheet.getLastRow();
       if (typeof queueCrmLead_ === 'function') {
         try {
-          queueCrmLead_(sheet, sheet.getLastRow(), 'reviewsboost', {
+          queueCrmLead_(sheet, savedRow, 'reviewsboost', {
             requestRef: requestId,
             name: fullName,
             businessName: businessName,
@@ -221,13 +223,14 @@ function doPost(e) {
             context: notificationBodyWithoutAcknowledgement(field('reason')),
             source: field('traffic_source') || 'ReviewsBoost website'
           }, timestamp);
+          crmRow = savedRow;
         } catch (_) {
           console.error('ReviewsBoost lead saved; CRM delivery could not be queued.');
         }
       }
       if (submissionAcknowledgements(reason).records.length) {
         try {
-          acknowledgementArchived = archiveAcknowledgementRow(sheet.getParent(), sheet, sheet.getLastRow(), 'ReviewsBoost', reason);
+          acknowledgementArchived = archiveAcknowledgementRow(sheet.getParent(), sheet, savedRow, 'ReviewsBoost', reason);
         } catch (_) {
           acknowledgementArchived = false;
           console.error('Lead saved; acknowledgement cleanup pending.');
@@ -235,6 +238,11 @@ function doPost(e) {
       }
     } finally {
       lock.releaseLock();
+    }
+
+    if (crmRow && typeof forwardQueuedCrmLead_ === 'function') {
+      try { forwardQueuedCrmLead_(sheet, crmRow, 'reviewsboost', requestId); }
+      catch (_) { console.error('ReviewsBoost lead saved; CRM delivery is pending.'); }
     }
 
     var myEmail = settings.notificationEmail;
