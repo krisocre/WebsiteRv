@@ -115,7 +115,10 @@ const server = http.createServer((req,res) => {
       const success=page.locator('.submission-success:not([hidden]), .platform-success:not([hidden])');
       assert.equal(await success.locator('h2').textContent(),file==='suppression-avis-google.html'?'Demande envoyée':'Request sent');
       assert.equal(await success.locator('button').count(),1);
-      assert.equal(await success.locator('a, p, .enquiry-receipt').count(),0,'Confirmed state contains only its title, check and restart action');
+      assert.equal(await success.locator('p').innerText(),file==='suppression-avis-google.html'
+        ? 'Si vous n’avez pas reçu de réponse dans les 24 heures, vérifiez votre dossier de courriels indésirables.'
+        : 'If you haven’t heard from us within 24 hours, check your spam or junk folder.');
+      assert.equal(await success.locator('a, .enquiry-receipt').count(),0);
       assert.ok(!/RB-|notification|Save My Request/.test(await success.textContent()));
       assert.equal(await success.evaluate(n=>n===document.activeElement),true,'Confirmation receives keyboard focus');
       await success.locator('button').click();

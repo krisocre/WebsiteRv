@@ -58,9 +58,12 @@ function leadInputErrors(data, requireReviewCount) {
   successHeading.id = successHeading.id || 'platformSuccessTitle';
   successHeading.classList.add('enquiry-success-title');
   successHeading.textContent = fr ? 'Demande envoyée' : 'Request sent';
+  var replyReminder = element('p', '', fr
+    ? 'Si vous n’avez pas reçu de réponse dans les 24 heures, vérifiez votre dossier de courriels indésirables.'
+    : 'If you haven’t heard from us within 24 hours, check your spam or junk folder.');
   restartButton.classList.add('enquiry-success-reset');
   restartButton.textContent = fr ? 'Envoyer une autre demande' : 'Send another request';
-  success.replaceChildren(successMark, successHeading, restartButton);
+  success.replaceChildren(successMark, successHeading, replyReminder, restartButton);
   success.classList.add('enquiry-success');
   success.setAttribute('role', 'status');
   success.setAttribute('aria-live', 'polite');
