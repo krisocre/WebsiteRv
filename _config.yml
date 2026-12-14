@@ -1,4 +1,6 @@
 exclude:
+  - AGENTS.md
+  - CLAUDE.md
   - "*.py"
   - workers
   - wrangler.jsonc

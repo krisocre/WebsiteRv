@@ -53,7 +53,7 @@ for download,name in zip(dataset_schema['distribution'],[
  'Two synthetic scenarios; not Google or client observations',
  'Combined analysis, source attribution and assumptions']):
     download.update({'name':name,'license':D['license'],'isAccessibleForFree':True})
-old=(ROOT/'trustpilot-review-reporting-statistics.html').read_text(encoding='utf-8')
+old=(ROOT/'google-review-rating-resilience-study.html').read_text(encoding='utf-8')
 header=re.search(r'<header class="site-header">[\s\S]*?</header>',old).group()
 header=header.replace(' aria-current="page"','')
 footer=re.search(r'<footer class="site-footer">[\s\S]*?</footer>',old).group()
@@ -83,7 +83,7 @@ page=f'''<!doctype html>
 <h2 id="clocks">Three clocks that should not be mixed</h2>
 {table('Different time measures require different start and end events',['Measure','Starts at','Ends at','Useful for'],[['Review lifespan','Review creation','Observed removal','Describing the age of content that disappeared'],['Report processing','Business or user report','Initial decision','Tracking the handling of a report'],['Appeal processing','Eligible appeal submission','Appeal decision','Tracking a challenge to an earlier decision']])}
 <p>A review could be years old when first reported. Its creation-to-deletion age could therefore be very long even if a later report is handled promptly. Conversely, a new review could disappear without any business-owner report. Neither observation alone supplies report-processing time.</p>
-<p>For a removal service, the case record should identify the relevant starting event. <a href="google-review-removal-cost-canada.html">Price and service terms</a> should also state which review is included and how the outcome is confirmed.</p>
+<p>For a removal service, the case record should identify the relevant starting event. <a href="google-review-removal-cost-canada.html">Price and service terms</a> should also state which review is included and <a href="confirm-google-review-removal-before-payment.html#test">how the outcome is confirmed</a>.</p>
 <h2 id="windows">What the observation window permits</h2>
 <p>We make a conditional model explicit: suppose the deletion events represented by the source’s cohort table fall within its stated November 2023–January 2026 tracking period. We represent that span as November 1, 2023 inclusive to February 1, 2026 exclusive. Creation-year bins use the same half-open convention; January 2026 is a one-month bin.</p>
 <p>The public aggregates do not independently verify the event timestamps or all sampling-inclusion rules. The calculated intervals are therefore a <strong>sensitivity analysis under that interpretation</strong>, not an assertion that we have reconstructed the raw dataset.</p>

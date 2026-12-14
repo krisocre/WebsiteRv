@@ -62,7 +62,7 @@ body=f'''
 <p>Keep a private record of:</p>
 <ul><li><strong>The affected listing.</strong> Record the correct public Business Profile link so similarly named businesses are not confused.</li><li><strong>The specific contributions.</strong> Keep direct review links where available and dated screenshots of what was visible.</li><li><strong>The actual demand.</strong> Preserve the original communication and its connection to the reviews, rather than only a summary of how it felt.</li><li><strong>The timeline.</strong> Distinguish when reviews appeared, when contact arrived, and when any later messages were received.</li><li><strong>The reporting history.</strong> Keep the channel, submission date and reference or status actually provided. Do not invent a case number when none was issued.</li></ul>
 <p>Google’s dedicated guidance asks for communications, demands, review links and relevant timing. Private sender details may be relevant to its investigation; that is not a reason to publish them in a public response. Its extortion channel is for a direct demand tied to removal, while other policy concerns use the ordinary review-reporting process. {ref('google_extortion','Google’s evidence requirements')} · {ref('google_reporting','Ordinary review reporting')}.</p>
-<p>A run of negative ratings alone does not identify who wrote them. A refund dispute alone does not establish a coordinated attack. Describe the material you can preserve and leave unresolved connections unresolved. The worksheet below is designed for that separation, not for generating accusations.</p>
+<p>A run of negative ratings alone does not identify who wrote them. A <a href="google-review-after-customer-refund.html#receipt">refund dispute</a> alone does not establish a coordinated attack. Describe the material you can preserve and leave unresolved connections unresolved. The worksheet below is designed for that separation, not for generating accusations.</p>
 
 <h2 id="professional-help">What professional assistance should add</h2>
 <p>A useful assessment helps identify the correct listing and contributions, organise relevant evidence, distinguish reporting routes and keep track of eligible follow-up. It should make the next step clearer without promising control over Google’s decision.</p>
@@ -90,6 +90,13 @@ body=f'''
 <h2 id="sources">Primary sources and review notes</h2>
 <ol><li>{ref('catalogue','CAFC open-data catalogue')}: source scope, resource links and release notice.</li><li>{ref('csv','Pinned public reporting CSV')}: the actual numeric input, SHA-256 <code>{D['source_snapshot']['sha256']}</code>.</li><li>{ref('definitions','CAFC definitions PDF')}: field meanings, CAD currency and reporting limitations.</li><li>{ref('google_extortion','Google’s review-extortion reporting guidance')}: the dedicated route and relevant evidence.</li><li>{ref('google_reporting','Google’s ordinary review-reporting guidance')}: other policy concerns and reporting.</li><li>{ref('cafc_2026','CAFC’s first-half 2026 fraud update')}: newer context, not a numeric input to this release.</li></ol>
 <p>Sources checked November 13, 2026. Analysis and figures: ReviewsBoost Editorial Team. Corrections can be raised through our <a href="online-reputation-management.html#contact">contact process</a>; identify the article, version and calculation concerned. This analysis is not a legal finding about an identified person.</p>
+
+<h2 id="related-articles">Related articles</h2>
+<ul>
+  <li><a href="threatening-google-review.html#first-minutes">What to do first if a Google review contains a threat</a></li>
+  <li><a href="google-review-bombing-after-social-media-post.html">How to document a burst of reviews after a social media post</a></li>
+  <li><a href="confirm-google-review-removal-before-payment.html">How to verify a review removal before paying the success fee</a></li>
+</ul>
 '''
 
 template=(ROOT/'google-review-widget-coverage-study.html').read_text(encoding='utf-8')

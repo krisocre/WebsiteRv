@@ -80,6 +80,11 @@ textarea {
   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
   backdrop-filter: blur(10px);
 }
+@media (min-width: 621px) {
+  :where(.site-header ~ main:target, .site-header ~ main :target) {
+    scroll-margin-top: 80px;
+  }
+}
 .nav {
   position: relative;
   min-height: 68px;

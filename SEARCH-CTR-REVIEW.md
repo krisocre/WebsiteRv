@@ -81,3 +81,29 @@ The experiment asks whether visible pricing earns more relevant clicks for non-b
 - The extortion study passed aggregate, graph, download and eight viewport checks. Its earlier test regenerated files directly in the working tree and rolled newer discovery dates back. The generator now preserves those dates, and the test verifies repeat generation in a temporary copy.
 
 The report is excluded from publishing. Production was left unchanged.
+
+## December 13, 2026 follow-up
+
+The latest available ReviewsBoost Search Console export covers September 2 to November 22. Google recorded 71 web search clicks, 2,903 impressions and 161 disclosed query rows. Canada accounted for 52 clicks and 2,010 impressions. The homepage earned 51 clicks from 938 impressions. Ahrefs’ keyword count covers its own database. Neither source identifies which visitors paid.
+
+### Which page should answer each buying question?
+
+| Canadian search intent | Existing destination | What the visitor can do there |
+| --- | --- | --- |
+| Google review removal service or company in Canada or Toronto | `/` | See the Google service, fees and free assessment. The existing title already names the service and Canada. |
+| Hire someone, pay for help, or decide whether a bad review can be challenged | `/paid-google-review-removal.html` | Decide who should handle the case, see what the written quote covers and request an assessment. |
+| Cost to remove Google reviews | `/google-review-removal-cost-canada.html` | Calculate single-review and partial-removal fees. |
+| Report a fake Google review | `/remove-fake-google-review.html` | Check the branch, supporting facts and review status before reporting. |
+| Does this breach Google's policy? | `/google-review-policy-canada.html` | Choose a reply, report or appeal based on what happened. |
+| Google declined my removal request | `/google-review-appeal-builder.html` | Prepare the eligible appeal and supporting information. |
+| Ongoing Toronto or multi-branch reputation management | `/online-reputation-management.html` | Route a problem to the right branch or enquire about ongoing support. |
+
+The export recorded 67 impressions and zero clicks for “pay to remove google reviews”, while “google review removal service cost” earned one click from seven impressions. These are all-country observations. Use the Canada filter before interpreting any query as Canadian demand.
+
+### Crawl and trust findings
+
+- The December 13 live crawl found 52 sitemap pages returning HTTP 200 with self-canonicals and indexable directives. One broken internal destination came from Cloudflare rewriting a sample email in the QR guide. Five sampled discontinued service URLs returned 404. The November 26 Search Console report had 77 non-HTML examples in the “crawled – currently not indexed” category. Access to current authenticated Page indexing, GA4 and the 54 individual URLs cited in the supplied audit was unavailable.
+- The live refund policy already matched the CAD $45 preparation fee and $95 success fee. An older search result still quoted $30/$40. The updated refund summary makes both fee triggers explicit in English and French. Earlier policy records retain their original terms.
+- The About page links to the specific Toronto Times, Profit Parrot and ProMark mentions. Toronto Times identifies its article as contributed. A direct Financial Post placement, the source and count behind the 4.8+ rating, and records supporting the homepage's typical turnaround still need verification before reuse as evidence.
+
+After deployment, compare the first 28 complete days after recrawling with the preceding 28. In Search Console, filter to Canadian web search and compare the same page, query and device at similar average positions. Compare qualified organic enquiries and accepted paid cases over the same dates using the lead records. Keep unknown traffic sources separate and allow time for recent enquiries to become orders.
