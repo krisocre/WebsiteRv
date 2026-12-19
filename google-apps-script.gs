@@ -210,6 +210,7 @@ function doPost(e) {
       var savedRow = sheet.getLastRow();
       if (typeof queueCrmLead_ === 'function') {
         try {
+          if (typeof savedCanadaCrmRow_ === 'function') savedRow = savedCanadaCrmRow_(sheet, requestId, timestamp);
           queueCrmLead_(sheet, savedRow, 'reviewsboost', {
             requestRef: requestId,
             name: fullName,
@@ -283,6 +284,10 @@ function doPost(e) {
 // Install an owner-run time-driven trigger for this function after webhook setup.
 function retryCrmLeadForwarding() {
   return drainCrmLeads_(reviewsBoostSubmissionSheet(reviewsBoostFormSettings()), 'reviewsboost');
+}
+
+function checkCrmLeadDelivery() {
+  return checkCrmLeadDeliveryForBrand_('reviewsboost');
 }
 
 // Format the owner's copy separately from the full lead record in Sheets.
